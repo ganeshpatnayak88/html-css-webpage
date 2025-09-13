@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main{
+            display: flex;
+            justify-content: space-between;
+            background-color: black;
+            color: azure;
+            padding: 5px 20px;
+        }
+        .sub1 a{
+            display: inline-block;
+            justify-content: space-between;
+            width: 100px;
+            position: relative;
+            top: 24px;
+        }
+        .main1{
+            display: flex;
+            width: 100%;
+        }
+        img{
+            width: 800px;
+        }
+        .sub2{
+            width: 50%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: whitesmoke;
+        }
+        .sub2 h4{
+            margin: 0px 0px 40px;
+            font-size: 61px;
+            padding-left: 18px;
+            padding-top: 2px;
+        }
+        .sub2 h5{
+            margin: 20px;
+            font-size: 35px;
+            color: red;
+            padding-top: 30px;
+        }
+        .subb2{
+            display: flex;
+            gap: 20px;
+        }
+        .sub2 h1{
+            font-size:60px;
+            line-height: 1.4;
+            margin-bottom: 79px;
+        }
+        .sub2 p{
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: red;
+            font-size:30px;
+        }
+        .btn{
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: black 0.3s, white 0.3s;
+        }
+        .btn .solid{
+            color: white;
+            background-color: black;
+            border: none;
+        }
+        .btn.solid:hover{
+            background-color:orangered;
+            color: aliceblue;
+        }
+        .btn.outline:hover{
+            background-color: black;
+            color: aliceblue;
+        }
+        .icons{
+            position: absolute;
+            right: 20px;
+            top: 65%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .icons a img{
+            width: 24px;
+            height: 24px;
+        }
+        .btncv{
+            position:relative;
+            bottom: 137px;
+            border: 2px solid white;
+            color:white;
+            padding: 10px 29px;
+            padding-left: 40px;
+            left: 30px;
+            background-color: black;
+        }
+        .btncv:hover{
+            background-color: aliceblue;
+            color: black;
+        }
+        .main2{
+            font-size: 40px;
+            margin-top: 20px;
+            padding: 100px;
+        }
+        .main3{
+            font-size: 40px;
+            padding: 0px 50px;
+        }
+        .main4{
+            font-size: 40px;
+            padding: 0px 50px;
+        }
+        .main5{
+            display: flex;
+            justify-content: space-between;
+            width: 1200px;
+            gap: 40px;
+            padding-left: 110px;
+        }
+        .c1{
+            flex: 1;
+        }
+        .c1 h2{
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .accent{
+            margin-right: 8px;
+        }
+        .c1 ul li{
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }   
+        .c1 ul li strong{
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .main6{
+            height: 200px;
+            padding: 150px 130px;
+            padding-bottom: 50px;
+            font-size: 26px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            grid-template-rows: repeat(3, auto);   
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3; 
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+  
+        .image-container:hover img {
+            transform: scale(1.05);
+            background-color: black;
+            color:white ;
+        }
+
+  
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 10px;
+            text-align: center;
+            font-size: 50px;
+        }
+
+  
+        .image-container:hover .overlay {
+            opacity: 1;
+            border-color: black;
+            color: #fff;
+        }
+        .parent{
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .parent h2{
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+        .main8{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .r{
+            width: 300px;
+            padding: 20px;
+            text-align: left;
+        }
+        .r img{
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .d{
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .r p{
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .main9{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            grid-template-rows: repeat(2,1fr);
+            padding: 120px 120px;
+        }
+        .y1 h2{
+            font-size: 8rem;
+            margin: 0;
+        }
+        .y2 h2{
+            font-size: 8rem;
+            margin: 0;
+        }
+        .y3 h2{
+            font-size: 8rem;
+            margin: 0;
+        }
+        .y4 h2{
+            font-size: 8rem;
+            margin: 0;
+        }
+        .i{
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 2rem;
+        }
+        .o{
+            font-size: 20px;
+            line-height: 1.5;
+        }
+        .y2{
+            padding-left: 50px;
+        }
+        .y4{
+            padding-left: 50px;
+        }
+        .main10{
+            padding: 60px 20px;
+            margin: auto;
+        }
+        .main11{
+            text-align: left;
+            padding: 100px;
+            background-color: black;
+        }
+        .main11 h2{
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: aliceblue;
+        }
+        .a1{
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .a1 .e{
+            width: 50%;
+            font-size: 28px;
+            color: aliceblue;
+        }
+        .a1 .a2,.a3{
+            width: 25%;
+            font-size: 22px;
+            padding-left: 40px;
+            color: aliceblue;
+        }
+        a{
+            text-decoration: none;
+            color: aliceblue;
+        }
+        .a4 a{
+            height: 30px;
+            background-color: burlywood;
+            font-size: 19px;
+            padding: 20px ;
+            margin: 20px;
+        }
+        .a4{
+            width: 75%;
+            height: 30px;
+            justify-content: space-evenly;
+            display: flex;
+            margin: 20px;
+        }
+        .main{
+          position: sticky;
+          bottom: 0px;
+
+        }
+        .a3 li{
+            color: aliceblue;
+            height: 0px;
+            margin: 10px;
+            font-size: 19px;
+            padding: 20px;
+        } 
+        .fotter{
+            width: 100%;
+            height: 50px;
+        } 
+        .ff{
+            display: flex;
+            gap: 20px;
+            padding: 20px 0px;
+            margin-top: 30px;
+        }
+        .ff img a{
+            width: 24px;
+            height: 24px;
+        }
+        .ff img{
+            width: 20px;
+            height: 20px;
+        }
+        hr{
+            border: 0.1px solid gray;
+            margin-top: 80px;
+            
+        }
+        .lat{
+            color: gray;
+
+        }
+        .fotter{
+            display: flex;
+            justify-content: space-between;
+        }
+        span{
+            color: aliceblue;
+        }
+        .e{
+            color: gray;
+        }
+        .not{
+            display: flex;
+            justify-content: space-between;
+            background-color: black;
+            color: azure;
+            padding: 5px 20px;
+            position: sticky;
+            top: 0px;
+        }
+        
+
+        
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="sub">
+            <h2>Hudson.</h2>
+        </div>
+        <div class="sub1">
+            <a href="#intro">Intro</a>
+            <a href="#about">About</a>
+            <a href="#works">Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+    <di class="main1">
+        <div class="sub2" id="intro">
+            <p>hello</p>  
+            <h1>I'm Jonathan Doe a product designer base in Somewhere.</h4>
+            <div class="subb2">
+                <a href="https://www.linkedin.com/in/markondapatnayakuniganesh/"><button class="btn solid">MORE ABOUT ME</button></a>
+                <a href="tel:9391150165"><button class="btn outline"> GET IN TOUCH</button></a>
+                
+            </div>
+        </div>
+        <div class="sub3">
+            <img src="https://themewagon.github.io/Hudson/images/intro-bg.jpg" alt="">
+            <div class="icons">
+                <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQcOOF23GwrzsvodrjGTjkUqz2xs0AcjfUBw&s" alt="Facebook"></a>
+                <a href=""><img src="https://www.nicepng.com/png/detail/52-527630_twitter-icon-png-gray-download-twitter-logo-vector.png" alt="Twitter"></a>
+                <a href=""><img src="https://cdn.pixabay.com/photo/2022/08/26/02/01/instagram-7411557_1280.png" alt="Instagram"></a>
+                <a href=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDDoSOSBsJAyvBUvOwAQQo9w4RqKZA--8cA&s" alt="Dribble"></a>
+                <a href=""><img src="https://cdn.pixabay.com/photo/2022/09/01/17/17/pinterest-logo-7425890_1280.png" alt="Pinterest"></a>
+            </div>
+            <a href="./ATS resume for ibm.pdf" ><button class="btncv">Get my cv</button></a>
+            
+        </div>
+    </di>
+    <div class="not">
+        <div class="use">
+            <h2>Hudson.</h2>
+        </div>
+        <div class="sub1">
+            <a href="#intro">Intro</a>
+            <a href="#about">About</a>
+            <a href="#works">Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+    <div class="main2" id="about">
+        <h3>About me</h3>
+    </div>
+    <div class="main3">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas explicabo id debitis cupiditate cumque, error quia! Debitis cupiditate ipsa nihil labore, earum atque dolor quos saepe vero inventore, odit nam deleniti accusantium omnis mollitia consequatur harum incidunt! Ex modi aut repudiandae doloremque commodi recusandae labore sit. Perspiciatis omnis dolor dolores fuga iusto, recusandae animi nisi consequuntur exercitationem id maxime earum pariatur voluptas! Porro non quos quae tempora fuga quis sequi minus sed sint debitis reiciendis, nostrum natus suscipit iusto odio.</p>
+    </div>
+    <div class="main4">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit. Ut enim ad minim</p>
+    </div>
+    <div class="main5">
+        <div class="c1">
+            <h2><span class="accent">|</span> Experience</h2>
+            <ul>
+                <li>
+                    <strong>Spotify</strong><br>
+                    <small>Product Desiginer</small>
+                </li>
+                <li>
+                    <strong>Dropbox</strong><br>
+                    <small>Interface Developer</small>
+                </li>
+                <li>
+                    <strong>Figma</strong><br>
+                    <small>Lead UI Desiginer</small>
+                </li>
+                <li>
+                    <strong>Microsoft</strong><br>
+                    <small>UI Desiginer</small>
+                </li>
+            </ul>
+        </div>
+        <div class="c1">
+            <h2><span class="accent">|</span> Awards</h2>
+            <ul>
+                <li>
+                    <strong>Site of the Month</strong><br>
+                    <small>Awwards - 2023</small>
+                </li>
+                <li>
+                    <strong>Site of the day</strong><br>
+                    <small>Awwars - 2023</small>
+                </li>
+                <li>
+                    <strong>Agency of the year</strong><br>
+                    <small>Fwa - 2022</small>
+                </li>
+                <li>
+                    <strong>Site of the month</strong><br>
+                    <small>Awwards - 2023</small>
+                </li>
+            </ul>
+        </div>
+        <div class="c1">
+            <h2><span class="accent">|</span> Skills</h2>
+            <ul>
+                <li>Product Design</li>
+                <li>UI/UX Design</li>
+                <li>prototyping</li>
+                <li>frontend development</li>
+                <li>Illustration</li>
+                <li>Visual Design</li>
+            </ul>
+        </div>
+    </div>
+    <div class="main6" id="works">
+        <h1>Selected Works.</h1>
+    </div>
+    <div class="grid">
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-turban.jpg" alt="Image 1" />
+            <div class="overlay">White knite cap</div>
+        </div>
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-woodcraft.jpg" alt="Image 2" />
+            <div class="overlay">Wood craft</div>
+        </div>
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-tulips.jpg" alt="Image 3" />
+            <div class="overlay">Caffeine & tulips</div>
+        </div>
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-grayscale.jpg" alt="Image 4" />
+            <div class="overlay">Gray scales</div>
+        </div>
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-lamp.jpg" alt="Image 5" />
+            <div class="overlay">The lamp</div>
+        </div>
+        <div class="image-container">
+            <img src="https://themewagon.github.io/Hudson/images/folio/gallery/g-tropical.jpg" alt="Image 6" />
+            <div class="overlay">Tropical</div>
+        </div>
+    </div>
+    <div class="parent">
+        <h2>Hear it from My Happy Clients</h2>
+        <div class="main8">
+            <div class="r">
+                <img src="https://themewagon.github.io/Hudson/images/avatars/user-02.jpg" alt="">
+                <h3>john rockefeller</h3>
+                <p class="d">standard oil co.</p>
+                <p>Molestiae incidunt consequatur quis ipsa autem nam sit enim magni. Voluptas tempore rem. Explicabo a quaerat sint autem dolore ducimus ut consequatur neque. Nisi dolores quaerat fuga rem nihil nostrum. Laudantium quia consequatur molestias.</p>
+            </div>
+            <div class="r">
+                <img src="https://themewagon.github.io/Hudson/images/avatars/user-03.jpg" alt="">
+                <h3>andrew carnegie</h3>
+                <p class="d">carnegie steel co.</p>
+                <p>Excepturi nam cupiditate culpa doloremque deleniti repellat. Veniam quos repellat voluptas animi adipisci. Nisi eaque consequatur. Voluptatem dignissimos ut ducimus accusantium perspiciatis. Quasi voluptas eius distinctio. Atque eos maxime.</p>
+            </div>
+            <div class="r">
+                <img src="https://themewagon.github.io/Hudson/images/avatars/user-01.jpg" alt="">
+                <h3>john morgan</h3>
+                <p class="d">jp morgan & co.</p>
+                <p>Repellat dignissimos libero. Qui sed at corrupti expedita voluptas odit. Nihil ea quia nesciunt. Ducimus aut sed ipsam. Autem eaque officia cum exercitationem sunt voluptatum accusamus. Quasi voluptas eius distinctio. Voluptatem dignissimos ut.</p>
+            </div>
+        </div>
+    </div>
+    <div class="main9">
+        <div class="y1">
+            <h2>80+</h2>
+            <p class="i">happy customers</p>
+            <p class="o">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel harum magni quae voluptate error quo repellendus inventore laborum ex veniam.</p>
+        </div>
+        <div class="y2">
+            <h2>120+</h2>
+            <p class="i">projects completed</p>
+            <p class="o">Nunc interdum lacus sit amet orci. Vestibulum dapibus nunc ac augue. Fusce vel dui. In ac felis quis tortor malesuada pretium.</p>
+        </div>
+        <div class="y3">
+            <h2>23k+</h2>
+            <p class="i">lines of code</p>
+            <p class="o">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel harum magni quae voluptate error quo repellendus inventore laborum ex veniam.</p>
+        </div>
+        <div class="y4">
+            <h2>85+</h2>
+            <p class="i">Positive Feedback</p>
+            <p class="o">Nunc interdum lacus sit amet orci. Vestibulum dapibus nunc ac augue. Fusce vel dui. In ac felis quis tortor malesuada pretium.</p>
+        </div>
+    </div>
+    <div class="main10" >
+        <div class="main11" id="contact">
+            <h2>Get in touch</h2>
+            <div class="a1">
+                <div class="e">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas illum quasi facere libero, fugiat laboriosam possimus amet consectetur adipisicing elit reprehenderit eveniet tempore quisquam ipsa id esse. Facere ratione dignissimos.</p>
+                </div>
+                <div class="a2">
+                    <h3>follow me</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Dribble</a></li>
+                        <li><a href="#">hostinger</a></li>
+                    </ul>
+                </div>
+                <div class="a3">
+                    <h3>Contact me</h3>
+                    <ul>
+                        <li><a href="">mpganesh240@gmail.com</a></li>
+                        <li><a href="">9391150165</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="a4">
+                <div class="los">
+                    <a href="mailto:mpganes9@email.com">message me</a>
+                </div>
+                <div class="los2">
+                    <a href="./ATS resume for ibm.pdf">get my cv</a>
+                </div> 
+            </div>
+            <hr>
+            <div class="fotter">
+                <div class="ff">
+                    <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQcOOF23GwrzsvodrjGTjkUqz2xs0AcjfUBw&s" alt="Facebook"></a>
+                    <a href=""><img src="https://www.nicepng.com/png/detail/52-527630_twitter-icon-png-gray-download-twitter-logo-vector.png" alt="Twitter"></a>
+                    <a href=""><img src="https://cdn.pixabay.com/photo/2022/08/26/02/01/instagram-7411557_1280.png" alt="Instagram"></a>
+                    <a href=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToDDoSOSBsJAyvBUvOwAQQo9w4RqKZA--8cA&s" alt="Dribble"></a>
+                    <a href=""><img src="https://cdn.pixabay.com/photo/2022/09/01/17/17/pinterest-logo-7425890_1280.png" alt="Pinterest"></a>
+                </div>
+                <div class="lat">
+                    <p>© Copyright Hudson 2023</p>
+                    <p>Design by <span>StyleShout</span> Distribution by <span>ThemeWagon</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
